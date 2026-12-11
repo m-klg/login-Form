@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12b8a6">
+  <title>Sync Speaker</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">LOCAL AUDIO NETWORK</p>
+        <h1>Sync Speaker</h1>
+      </div>
+      <div id="connection" class="connection"><span></span> Connecting</div>
+    </header>
+
+    <section class="card enable-card">
+      <button id="enableButton" class="primary">Enable synchronized audio</button>
+      <p id="statusText">Tap once so Android allows speaker playback.</p>
+    </section>
+
+    <section class="card">
+      <div class="role-switch" role="tablist">
+        <button id="listenerTab" class="role active" role="tab">Listener</button>
+        <button id="hostTab" class="role" role="tab">Host</button>
+      </div>
+
+      <div id="listenerPanel">
+        <div class="now-playing">
+          <div class="disc" id="disc"><span></span></div>
+          <div>
+            <p class="label">NOW PLAYING</p>
+            <h2 id="nowPlaying">Waiting for host</h2>
+            <p id="listenerState" class="muted">Ready to join</p>
+          </div>
+        </div>
+
+        <label class="volume-row" for="volume">
+          <span>Volume</span>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
+        </label>
+      </div>
+
+      <div id="hostPanel" hidden>
+        <label for="trackSelect">Stored track</label>
+        <select id="trackSelect">
+          <option value="">Loading tracks…</option>
+        </select>
+
+        <div class="host-actions">
+          <button id="playButton" class="primary">Play in 4 seconds</button>
+          <button id="stopButton" class="danger">Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats card">
+      <div><strong id="clientCount">0</strong><span>Devices</span></div>
+      <div><strong id="readyCount">0</strong><span>Ready</span></div>
+      <div><strong id="clockOffset">—</strong><span>Clock ms</span></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
